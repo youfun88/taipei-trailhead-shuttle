@@ -38,11 +38,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      # 山行接駁已永久停止服務（2026-12-12）：只發布停止服務公告。
+      # 所有舊網址都會顯示 404.html（同一份公告），讓搜尋引擎移除舊頁面。
       - name: 整理要發布的檔案
-        run: |
-          node scripts/build.mjs
-          mkdir _site
-          cp -r index.html 404.html card.html contact.vcf robots.txt sitemap.xml llms.txt llms-full.txt 69ea85e35b38b64cc0d55ad2fe4b18c0.txt favicon.svg favicon.ico log.html css js images routes wedding en articles pending _site/
+        run: cp -r closed _site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
